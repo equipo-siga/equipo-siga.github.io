@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGA · Sistema Integral de Gestión de Alertas</title>
+  <meta name="description" content="SIGA es una aplicación web para el cuartel de Bomberos Voluntarios de Ezeiza: un solo aviso por Telegram a todo el personal disponible y, en tiempo real, quién viene y en cuánto llega. Proyecto final de estudiantes de la Universidad Provincial de Ezeiza.">
+  <meta name="theme-color" content="#C62828">
+
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIGA · Sistema Integral de Gestión de Alertas">
+  <meta property="og:description" content="Menos llamados. Más tiempo para responder. Proyecto final para los Bomberos Voluntarios de Ezeiza.">
+  <meta property="og:image" content="img/capturas/incidentes.jpg">
+
+  <link rel="icon" href="img/icono-siga.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ================= Encabezado ================= -->
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="#inicio" aria-label="SIGA, ir al inicio">
+        <img src="img/icono-siga.svg" alt="" width="36" height="36">
+        <span>SIGA</span>
+      </a>
+      <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-boton__barras" aria-hidden="true"></span>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Secciones">
+        <a href="#sistema">El sistema</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#equipo">Quiénes somos</a>
+        <a href="#upe">UPE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ================= Portada ================= -->
+    <section class="portada" id="inicio">
+      <div class="portada__ondas" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="contenedor portada__contenido">
+        <img class="portada__logo" src="img/logo-siga-blanco.svg" alt="SIGA" width="300" height="306">
+        <p class="portada__nombre">Sistema Integral de Gestión de Alertas</p>
+        <h1 class="portada__frase">Menos llamados.<br><span>Más tiempo para responder.</span></h1>
+        <p class="portada__bajada">Un solo aviso a todo el personal disponible de los <strong>Bomberos Voluntarios de Ezeiza</strong>, y en tiempo real quién viene y en cuánto llega.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--claro" href="#sistema">Conocer el sistema</a>
+          <a class="boton boton--borde" href="#equipo">Quiénes somos</a>
+        </div>
+      </div>
+      <img class="portada__upe" src="img/logo-upe-blanco.svg" alt="Universidad Provincial de Ezeiza" width="84" height="74">
+    </section>
+
+    <!-- ================= Acerca del sistema ================= -->
+    <section class="seccion" id="sistema">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Acerca del sistema</p>
+          <h2>Cada minuto que no se pierde en el teléfono es un minuto que los bomberos llegan antes al incidente.</h2>
+        </header>
+
+        <div class="problema">
+          <article class="tarjeta tarjeta--problema revelar">
+            <p class="tarjeta__rotulo">El problema</p>
+            <h3>Una ronda de llamados, uno por uno</h3>
+            <p>Los bomberos voluntarios no viven en el cuartel. Si ante una emergencia falta gente para completar el camión, hay que llamarlos uno por uno… y el reloj sigue corriendo.</p>
+          </article>
+
+          <div class="problema__flecha" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48"><path d="M10 24h26M26 13l11 11-11 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <article class="tarjeta tarjeta--solucion revelar">
+            <p class="tarjeta__rotulo">La solución</p>
+            <h3>Un solo aviso a todos los disponibles</h3>
+            <p>Con un botón, la alerta llega por Telegram a todos los disponibles. El cuartel ve en tiempo real quién confirma y cuánto tardará en llegar, sin hacer una sola llamada.</p>
+          </article>
+        </div>
+
+        <div class="enfoque revelar">
+          <div>
+            <h3>Cómo lo encaramos</h3>
+            <p>El pedido original era enorme. Junto con los bomberos decidimos resolver primero lo más urgente: <strong>reunir rápido a la gente disponible y saber quién viene</strong>.</p>
+          </div>
+          <ul class="roles" aria-label="Roles del sistema">
+            <li><strong>Administrador</strong><span>Gestiona personal, roles y configuración.</span></li>
+            <li><strong>Operador</strong><span>El jefe de guardia: carga incidentes y convoca.</span></li>
+            <li><strong>Bombero</strong><span>Recibe la alerta y responde desde el celular.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Cómo funciona la alerta ================= -->
+    <section class="seccion seccion--oscura" id="como-funciona">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Cómo funciona la alerta</p>
+          <h2>De la emergencia al camión completo, sin una sola llamada.</h2>
+        </header>
+
+        <ol class="pasos">
+          <li class="paso revelar">
+            <span class="paso__numero">1</span>
+            <h3>El operador carga el incidente</h3>
+            <!--<p>Qué pasa, qué tan grave es, dónde y cuántos bomberos se necesitan.</p>-->
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero">2</span>
+            <h3>Convoca con un botón</h3>
+            <p>La alerta sale por Telegram a todos los bomberos disponibles.</p>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero">3</span>
+            <h3>El bombero responde</h3>
+            <p>Elige cómo va al cuartel y presiona: <em>Asisto</em>, <em>Demorado</em> o <em>No asisto</em>.</p>
+          </li>
+          <li class="paso revelar">
+            <span class="paso__numero">4</span>
+            <h3>El cuartel lo ve al instante</h3>
+            <p>El panel se actualiza solo y muestra el tiempo estimado de llegada de cada uno.</p>
+          </li>
+        </ol>
+
+        <p class="privacidad revelar">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>Privacidad:</strong> la ubicación del bombero no se guarda; solo se usa para calcular el tiempo de llegada, y compartirla es opcional.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= Módulos ================= -->
+    <section class="seccion" id="modulos">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Módulos</p>
+          <h2>SIGA no se queda en la emergencia: también ordena el día a día del cuartel.</h2>
+        </header>
+
+        <div class="modulos">
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z" /><path d="M12 10v4.5M12 17.2v.3" /></svg>
+            </span>
+            <h3>Incidentes y alertas</h3>
+            <p>La pantalla principal: se carga el incidente, se convoca al personal y se siguen las respuestas en vivo. Incluye mapa y registro de todo lo que pasó.</p>
+          </article>
+
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" /><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2" /></svg>
+            </span>
+            <h3>Personal</h3>
+            <p>Todo el personal en un solo lugar, con jerarquía, especialidades y estado: disponible, en un incidente o de licencia.</p>
+          </article>
+
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
+            </span>
+            <h3>Guardias</h3>
+            <p>Un calendario semanal de turnos que muestra quién cubre cada uno y cuáles quedan sin cubrir. También registra las licencias.</p>
+          </article>
+
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M7.5 15.5v-4M12 15.5V7M16.5 15.5v-6" /></svg>
+            </span>
+            <h3>Estadísticas</h3>
+            <p>Un tablero con los tiempos de respuesta, los incidentes por día, tipo y distancia. Esto servirá para decidir con datos.</p>
+          </article>
+
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v14H6v-19Z" /><path d="M14 2.5v5h5M9.5 12.5h6M9.5 16h6" /></svg>
+            </span>
+            <h3>Informes</h3>
+            <p>Al cerrar la emergencia, el informe de intervención se arma solo, con cronología y personal. Se imprime, o se descarga en formato PDF o planilla de cálculo.</p>
+          </article>
+
+          <article class="modulo revelar">
+            <span class="modulo__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3" /></svg>
+            </span>
+            <h3>Configuración</h3>
+            <p>Roles, permisos y listas del cuartel (tipos de incidente, especialidades, licencias, turnos), sin tocar código.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Capturas ================= -->
+    <section class="seccion seccion--suave" id="capturas">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Así se ve SIGA</p>
+          <h2>El panel del cuartel y la pantalla del bombero.</h2>
+          <p class="seccion__texto">Con datos de prueba. Tocá una imagen para agrandarla.</p>
+        </header>
+
+        <div class="galeria">
+          <figure class="galeria__item galeria__item--ancho revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/incidentes.jpg">
+              <img src="img/capturas/incidentes.jpg" alt="Pantalla de incidentes y alertas: lista de incidentes del día y detalle del incidente seleccionado" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Incidentes y alertas: la pantalla principal del operador.</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/convocatoria.jpg">
+              <img src="img/capturas/convocatoria.jpg" alt="Ventana de personal alertado con las respuestas a la convocatoria" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Personal alertado: las respuestas a la convocatoria.</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/mapa.jpg">
+              <img src="img/capturas/mapa.jpg" alt="Mapa del incidente con la ubicación del incidente y del cuartel" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Mapa del incidente.</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/tablero.jpg">
+              <img src="img/capturas/tablero.jpg" alt="Tablero de indicadores con tarjetas de incidentes y activación" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Tablero de indicadores.</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/guardias.jpg">
+              <img src="img/capturas/guardias.jpg" alt="Calendario semanal de guardias con los turnos de noche, mañana y tarde" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Calendario semanal de guardias.</figcaption>
+          </figure>
+          <figure class="galeria__item galeria__item--ancho revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/historial.jpg">
+              <img src="img/capturas/historial.jpg" alt="Historial de incidentes e informe de intervención generado automáticamente" loading="lazy" width="1400" height="603">
+            </button>
+            <figcaption>Historial e informe de intervención.</figcaption>
+          </figure>
+        </div>
+
+        <div class="celulares">
+          <figure class="celular revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/telegram-alerta.jpg">
+              <img src="img/capturas/telegram-alerta.jpg" alt="Alerta de incidente recibida en el chat de Telegram de SIGA" loading="lazy" width="576" height="1280">
+            </button>
+            <figcaption>La alerta llega por Telegram.</figcaption>
+          </figure>
+          <figure class="celular revelar">
+            <button type="button" class="galeria__boton" data-src="img/capturas/mini-app.jpg">
+              <img src="img/capturas/mini-app.jpg" alt="Pantalla del bombero dentro de Telegram: detalle del incidente, medio de movilidad y botones Asisto y Demorado" loading="lazy" width="576" height="1280">
+            </button>
+            <figcaption>El bombero selecciona cómo irá y responde.</figcaption>
+          </figure>
+          <div class="celulares__texto revelar">
+            <h3>Pensado para el celular del bombero</h3>
+            <p>Se abre dentro de Telegram, sin contraseñas ni aplicaciones extra. Si al final no puede ir, presiona <em>Ya no puedo ir</em> y el cuartel se entera al instante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tecnologías ================= -->
+    <section class="seccion seccion--oscura" id="tecnologias">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Tecnologías</p>
+          <h2>Cómo está hecho SIGA.</h2>
+          <p class="seccion__texto seccion__texto--claro">API REST en Node.js, interfaz en React y base PostgreSQL, todo en TypeScript y desplegado con Docker.</p>
+        </header>
+
+        <ul class="destacados revelar" aria-label="Datos destacados">
+          <li><strong>TypeScript</strong><span>en el backend y en el frontend</span></li>
+          <li><strong>~880 pruebas</strong><span>automatizadas de backend y frontend</span></li>
+          <li><strong>Tiempo real</strong><span>el panel se actualiza sin recargar</span></li>
+        </ul>
+
+        <div class="tecnologias">
+          <article class="tecno revelar">
+            <h3>Backend</h3>
+            <p>La API del panel y del bot.</p>
+            <ul class="chips">
+              <li>Node.js 22</li><li>Express 5</li><li>Prisma 7</li><li>Zod 4</li><li>OpenAPI / Swagger</li><li>pino</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Frontend</h3>
+            <p>El panel del cuartel y la pantalla del bombero.</p>
+            <ul class="chips">
+              <li>React 19</li><li>Vite 8</li><li>React Router</li><li>Bootstrap 5.3</li><li>react-bootstrap</li><li>CSS Modules</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Base de datos</h3>
+            <p>Esquema versionado con migraciones.</p>
+            <ul class="chips">
+              <li>PostgreSQL</li><li>Migraciones con Prisma</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Mensajería y tiempo real</h3>
+            <p>Alertas por Telegram y panel en vivo.</p>
+            <ul class="chips">
+              <li>Telegram Bot API (Telegraf)</li><li>Mini App de Telegram</li><li>WebSocket (ws)</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Mapas y tiempo de llegada</h3>
+            <p>Mapa, direcciones y tiempo de llegada.</p>
+            <ul class="chips">
+              <li>Leaflet</li><li>OpenStreetMap</li><li>Photon</li><li>OSRM</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Seguridad</h3>
+            <p>Sesiones, contraseñas y permisos por rol.</p>
+            <ul class="chips">
+              <li>JWT (jose)</li><li>Argon2</li><li>helmet</li><li>CORS</li><li>Límite de pedidos</li><li>HTTPS</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Pruebas y calidad</h3>
+            <p>Pruebas automatizadas y controles de código.</p>
+            <ul class="chips">
+              <li>Vitest</li><li>Supertest</li><li>Testcontainers</li><li>Testing Library</li><li>ESLint</li><li>Prettier</li>
+            </ul>
+          </article>
+
+          <article class="tecno revelar">
+            <h3>Infraestructura y trabajo en equipo</h3>
+            <p>Contenedores y revisión cruzada de cada cambio.</p>
+            <ul class="chips">
+              <li>Docker</li><li>Docker Compose</li><li>nginx</li><li>Dokploy</li><li>pnpm</li><li>Git con GitFlow</li><li>Pull Requests</li><li>Trello (Scrumban)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Quiénes somos ================= -->
+    <section class="seccion" id="equipo">
+      <div class="contenedor">
+        <header class="seccion__cabecera revelar">
+          <p class="etiqueta">Quiénes somos</p>
+          <h2>Equipo SIGA</h2>
+          <p class="seccion__texto">Somo estudiantes de la Tecnicatura en Desarrollo de Software de la UPE. SIGA es nuestro proyecto final.</p>
+        </header>
+
+        <!--
+          Para completar un integrante:
+          - Foto: guardarla en img/equipo/ (cuadrada, 600×600) y reemplazar el <span class="persona__inicial"> por un <img>, como en las demás.
+          - LinkedIn: agregar el <a class="persona__linkedin"> igual que en las demás tarjetas.
+        -->
+        <ul class="equipo">
+          <li class="persona revelar">
+            <img class="persona__foto" src="img/equipo/camila.jpg" alt="Foto de Camila" width="600" height="600" loading="lazy">
+            <h3>Camila</h3>
+            <a class="persona__linkedin" href="https://www.linkedin.com/in/camila-natalia-santo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Camila (se abre en otra pestaña)">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-3.93v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+
+          <li class="persona revelar">
+            <img class="persona__foto" src="img/equipo/diego.jpg" alt="Foto de Diego" width="600" height="600" loading="lazy">
+            <h3>Diego</h3>
+            <!-- Falta el LinkedIn de Diego -->
+          </li>
+                  <li class="persona revelar">
+            <img class="persona__foto" src="img/equipo/gonzalo.jpeg" alt="Foto de Gonzalo" width="600" height="600" loading="lazy">
+            <h3>Gonzalo</h3>
+            <a class="persona__linkedin" href="https://www.linkedin.com/in/gonzalo-e-fernandez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gonzalo (se abre en otra pestaña)">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-3.93v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li class="persona revelar">
+            <span class="persona__foto persona__inicial" role="img" aria-label="Foto de Martín (pendiente)">M</span>
+            <h3>Martín</h3>
+            <a class="persona__linkedin" href="https://www.linkedin.com/in/martin-ivan-santo-100333276" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Martín (se abre en otra pestaña)">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-3.93v-11Z"/></svg>
+              LinkedIn
+            </a>
+            <!-- Falta la foto de Martín -->
+          </li>
+            <li class="persona revelar">
+            <img class="persona__foto" src="img/equipo/nicolas.jpg" alt="Foto de Nicolás" width="600" height="600" loading="lazy">
+            <h3>Nicolás</h3>
+            <a class="persona__linkedin" href="https://www.linkedin.com/in/nicolasuzal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Nicolás (se abre en otra pestaña)">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-3.93v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+
+          <li class="persona revelar">
+            <img class="persona__foto" src="img/equipo/victoria.jpg" alt="Foto de Victoria" width="600" height="600" loading="lazy">
+            <h3>Victoria</h3>
+            <a class="persona__linkedin" href="https://www.linkedin.com/in/mackenzie-victoria" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Victoria (se abre en otra pestaña)">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-3.93v-11Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+
+        <div class="aprendizajes">
+          <h3 class="aprendizajes__titulo revelar">Lo que nos llevamos</h3>
+          <div class="aprendizajes__grilla">
+            <article class="aprendizaje revelar">
+              <b>01</b>
+              <h4>Trabajar en equipo</h4>
+              <p>Organizarnos, comunicarnos, repartir tareas y resolver diferencias.</p>
+            </article>
+            <article class="aprendizaje revelar">
+              <b>02</b>
+              <h4>Un usuario real</h4>
+              <p>Bomberos voluntarios con un problema concreto, no un enunciado.</p>
+            </article>
+            <article class="aprendizaje revelar">
+              <b>03</b>
+              <h4>De la idea al sistema</h4>
+              <p>Un producto que funciona, con la guía de nuestros profesores.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UPE y educación pública ================= -->
+    <section class="seccion seccion--roja" id="upe">
+      <div class="contenedor upe">
+        <img class="upe__logo revelar" src="img/logo-upe-blanco.svg" alt="Universidad Provincial de Ezeiza" width="160" height="141" loading="lazy">
+        <div class="upe__texto revelar">
+          <p class="etiqueta etiqueta--clara">Universidad Provincial de Ezeiza</p>
+          <h2>Gracias a la educación pública llegamos hasta acá.</h2>
+          <p>La educación pública nos permitió llegar a esta etapa final de la carrera. Por eso quisimos devolver lo aprendido a la comunidad, al servicio de los Bomberos Voluntarios de Ezeiza.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= Pie ================= -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <div class="pie__marca">
+        <img src="img/logo-siga-rojo.svg" alt="SIGA" width="64" height="65">
+        <p><strong>SIGA</strong> · Sistema Integral de Gestión de Alertas<br>Proyecto final · Tecnicatura en Desarrollo de Software · UPE</p>
+      </div>
+      <p class="pie__gracias">Hecho para los Bomberos Voluntarios de Ezeiza.<br>© <span id="anio">2026</span> Equipo SIGA</p>
+    </div>
+  </footer>
+
+  <!-- Visor de capturas (lo abre js/main.js) -->
+  <dialog class="visor" id="visor" aria-label="Captura ampliada">
+    <button type="button" class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">&times;</button>
+    <div id="visor-img"></div>
+    <p id="visor-texto" class="visor__texto"></p>
+  </dialog>
+</body>
+</html>
